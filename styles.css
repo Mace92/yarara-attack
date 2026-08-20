@@ -1,0 +1,224 @@
+body {
+    font-family: 'Arial', sans-serif;
+    
+    /* 👈 AQUÍ VINCULAS TU IMAGEN. Reemplaza 'yarara.jpg' por el nombre exacto de tu archivo */
+    background-image: url('yarara.jpg'); 
+    
+    /* Hace que la imagen cubra toda la pantalla sin repetirse feo */
+    background-size: cover;
+    
+    /* Centra la imagen para que se vea lo más importante */
+    background-position: center;
+    
+    /* Evita que la imagen se mueva si la pantalla se estira */
+    background-attachment: fixed;
+    
+    /* Un color oscuro de respaldo por si la imagen tarda en cargar o no se encuentra */
+    background-color: #2b180a; 
+    
+    color: #f5ead8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin-bottom: 5px;
+    font-size: 2rem;
+    color: #dfb76c;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    font-weight: bold;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 8px;
+    border-radius: 5px;
+}
+
+.high-score {
+    color: #dfb76c;
+}
+
+/* El Tablero imita un suelo de tierra sombrío */
+canvas {
+    background-color: #000000;
+    border: 5px solid #6e4720;
+    border-radius: 8px;
+    box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.7);
+    width: 90%;
+    height: auto;
+    max-width: 400px;
+    display: block;
+    margin: 0 auto;
+}
+
+button {
+    margin-top: 20px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #8b261e;
+    color: #f5ead8;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0px 4px 0px #5c1812;
+    transition: all 0.1s;
+    width: 100%;
+    max-width: 200px;
+}
+
+button:hover {
+    background-color: #a63229;
+}
+
+button:active {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+/* Nuevo contenedor para poder encimar elementos sobre el canvas */
+.canvas-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+/* La pantalla oscura que cubre el canvas */
+.game-over-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px); /* Desenfoca ligeramente el juego de fondo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 8px;
+    transition: opacity 0.3s ease;
+    opacity: 1;
+}
+
+/* La tarjeta con el mensaje de Game Over */
+.game-over-box {
+    background: #2b180a;
+    border: 3px solid #dfb76c;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+    width: 80%;
+    max-width: 280px;
+    animation: popupAnimation 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.game-over-box h2 {
+    color: #dfb76c;
+    margin: 0 0 10px 0;
+    font-size: 1.6rem;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.game-over-box p {
+    color: #bfa38a;
+    margin: 0 0 15px 0;
+    font-style: italic;
+}
+
+.game-container {
+    text-align: center;
+    width: 100%;
+    max-width: 420px;
+    
+    /* 👈 NUEVO: Añade una capa oscura detrás de los textos para que resalten sobre la foto */
+    background: rgba(43, 24, 10, 0.50); 
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.final-score {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #f5ead8;
+    margin-bottom: 20px;
+}
+
+/* Botón interno de la tarjeta */
+#inlineResetBtn {
+    margin-top: 0;
+    background-color: #dfb76c;
+    color: #2b180a;
+    box-shadow: 0px 4px 0px #9e7e45;
+}
+#inlineResetBtn:hover {
+    background-color: #ecd09b;
+}
+
+/* Clase utilitaria para ocultar elementos en programación */
+.hidden {
+    display: none !important;
+    opacity: 0;
+}
+
+/* Animación de entrada botando de la tarjeta */
+@keyframes popupAnimation {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+/* Contenedor del control direccional táctil */
+.mobile-controls {
+    display: none; /* Se oculta por defecto en PC */
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+    gap: 5px;
+}
+
+.mobile-controls .row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+/* Botones circulares cómodos para pantallas táctiles */
+.touch-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50% !important; /* Fuerza a que sean redondos */
+    font-size: 1.5rem;
+    padding: 0 !important;
+    margin: 0 !important;
+    background-color: rgba(223, 183, 108, 0.2);
+    border: 2px solid #dfb76c;
+    color: #f5ead8;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+}
+
+.touch-btn:active {
+    background-color: #dfb76c;
+    color: #2b180a;
+    transform: scale(0.9);
+}
+
+/* 📱 ACTIVAR SOLO EN PANTALLAS MÓVILES (Menos de 768px de ancho) */
+@media (max-width: 768px) {
+    .mobile-controls {
+        display: flex; /* Muestra los botones en celulares */
+    }
+    h1 { font-size: 1.6rem; }
+    .score-board { font-size: 1rem; }
+}

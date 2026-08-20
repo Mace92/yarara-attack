@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yarará Attack! 🌾</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+        <div class="game-container">
+        <h1>Yarará Snake 🌾</h1>
+        
+        <div class="score-board">
+            <div>Puntos: <span id="score">0</span></div>
+            <div class="high-score">Récord: <span id="highScore">0</span></div>
+        </div>
+
+        <!-- CONTENEDOR DEL AREA DE JUEGO (NUEVO) -->
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            
+            <!-- PANTALLA FLOTANTE DE GAME OVER (NUEVO) -->
+            <div id="gameOverScreen" class="game-over-overlay hidden">
+                <div class="game-over-box">
+                    <h2>¡LA MATASTE!</h2>
+                    <p>Pe mbói omano</p>
+                    <div class="final-score">Puntaje: <span id="finalScore">0</span></div>
+                    <button id="inlineResetBtn">!Nunca te rindas!</button>
+                </div>
+            </div>
+        </div>
+        <!-- 🕹️ NUEVO: CONTROL TÁCTIL PARA CELULARES -->
+        <div class="mobile-controls">
+            <div class="row"><button class="touch-btn" id="btnUp">🔼</button></div>
+            <div class="row">
+                <button class="touch-btn" id="btnLeft">◀️</button>
+                <button class="touch-btn" id="btnRight">▶️</button>
+            </div>
+            <div class="row"><button class="touch-btn" id="btnDown">🔽</button></div>
+        </div>
+
+        <!-- Este botón viejo lo dejamos abajo por comodidad o lo puedes quitar -->
+        <button id="resetBtn">Reiniciar Juego</button>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
