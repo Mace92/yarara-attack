@@ -9,7 +9,7 @@ const gameOverScreen = document.getElementById("gameOverScreen");
 const finalScoreElement = document.getElementById("finalScore");
 const inlineResetBtn = document.getElementById("inlineResetBtn");
 
-const gridSize = 20; 
+const gridSize = 30; 
 const tileCount = canvas.width / gridSize;
 
 let snake = [];
@@ -306,7 +306,7 @@ function generateFood() {
 }
 
 function drawFood() {
-    ctx.font = "16px Arial";
+    ctx.font = "24px Arial";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
     ctx.fillText(food.type, food.x + gridSize / 2, food.y + gridSize / 2);
